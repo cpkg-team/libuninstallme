@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 authors = [
+<<<<<<< HEAD
     "Noticxs <noticxs@ametrine.cc>",
     "Ametrine Foundation <business@ametrine.cc>"
 ]
@@ -12,20 +13,41 @@ description = ""
 license = "LGPL-3.0"
 
 repository = "https://github.com/Ametrine-cc/uninstall-me"
+=======
+    "Asaki <asaki@ametrine.cc>",
+    "cpkg-team <team@cpkg.dev>"
+]
+
+description = "Making uninstallation easy for everyone."
+license = "GPLv3.0-or-later"
+
+repository = "https://github.com/cpkg-team/libuninstallme"
+>>>>>>> e991fdf (Working on remaking uninstall-me into libuninstallme [Working])
 readme = "README.md"
 
 include = [
     "src/**/*",
+<<<<<<< HEAD
+=======
+    "tests/**/*",
+>>>>>>> e991fdf (Working on remaking uninstall-me into libuninstallme [Working])
     "Makefile",
     "build.rs",
     "bindings/**/*",
     "README.md",
     "LICENSE",
+<<<<<<< HEAD
     "COPYING.LESSER"
 ]
 
 [lib]
 path = "bindings/uninstall-me.rs"
+=======
+]
+
+[lib]
+path = "bindings/libuninstallme.rs"
+>>>>>>> e991fdf (Working on remaking uninstall-me into libuninstallme [Working])
 
 [build-dependencies]
 bindgen = "0.70.1"
