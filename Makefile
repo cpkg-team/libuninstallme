@@ -60,7 +60,7 @@ HEADER_FILE   ?= $(INC_DIR)/libuninstallme.h
 HEADER_NAME   := $(notdir $(HEADER_FILE))
 
 LIB_SRC_FILES := $(LIB_SRC)/main.c \
-                 # $(LIB_SRC)/process.c
+                 $(LIB_SRC)/process_name.c
 
 LIB_OBJS      := $(patsubst $(LIB_SRC)/%.c,$(OBJ_DIR)/%.o,$(filter-out \#,$(LIB_SRC_FILES)))
 
