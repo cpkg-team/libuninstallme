@@ -1,6 +1,3 @@
-/build
-/target
-<<<<<<< HEAD
-/example.txt
-=======
->>>>>>> e991fdf (Working on remaking uninstall-me into libuninstallme [Working])
+/build/**/*
+/target/**/*
+Cargo.lock

@@ -24,12 +24,7 @@ fn main() {
     let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
 
     cc::Build::new()
-        .file("src/uninstall-me.c")
-        .file("src/open.c")
-        .include("src/include")
-        .out_dir(&out_dir)
-        .compile("uninstall-me");
-        .files(["src/main.c", "src/process.c"])
+        .files(["src/main.c", "src/process_name.c"])
         .include("include")
         .out_dir(&out_dir)
         .compile("libuninstallme");
@@ -37,19 +32,15 @@ fn main() {
     println!("cargo:rerun-if-changed=src/");
 
     println!("cargo:rustc-link-search=native={}", out_dir.display());
-    println!("cargo:rustc-link-lib=static=uninstall-me");
-
-    println!("cargo:rerun-if-changed=Makefile");
-    println!("cargo:rerun-if-changed=src/include/uninstall-me.h");
     println!("cargo:rustc-link-lib=static=libuninstallme");
 
     println!("cargo:rerun-if-changed=Makefile");
     println!("cargo:rerun-if-changed=include/libuninstallme.h");
+    println!("cargo:rustc-link-lib=static=libuninstallme");
 
     let bindings = bindgen::Builder::default()
         .blocklist_item("malloc")
         .blocklist_item("realloc")
-        .header("src/include/uninstall-me.h")
         .header("include/libuninstallme.h")
         .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
         .default_enum_style(bindgen::EnumVariation::Rust {

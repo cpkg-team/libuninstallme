@@ -1,6 +1,6 @@
 /*
- * uninstall-me: uninstalling apps with --uninstall made easy
- * Copyright (C) 2026 Ametine Foundation
+ * libuninstallme: uninstalling apps with --uninstall made easy
+ * Copyright (C) 2026 cpkg-team
 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,16 +16,26 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-#ifndef UNINSTALL_ME_H
-#define UNINSTALL_ME_H
+#include "../include/libuninstallme.h"
+#include <stdio.h>
+#include <string.h>
 
-#include <stddef.h>
-#include <stdlib.h>
+char buffer[720];
 
-char *get_process_name();
-int check_root();
+char *get_process_name() {
+  FILE *processfilePtr;
 
-int uninstall_me(const char *uninstall_file);
-int uninstall_them(const char *uninstall_file[]);
+  processfilePtr = fopen("/proc/self/comm", "r");
 
-#endif // UNINSTALL_ME_H
+  if (processfilePtr != NULL) {
+    fgets(buffer, sizeof(buffer), processfilePtr);
+  } else {
+    printf("error");
+  }
+
+  fclose(processfilePtr);
+
+  buffer[strcspn(buffer, "\r\n")] = 0;
+
+  return buffer;
+}
