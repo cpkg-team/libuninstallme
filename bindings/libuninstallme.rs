@@ -21,9 +21,8 @@
 #![allow(non_snake_case)]
 #![allow(suspicious_runtime_symbol_definitions)]
 
-use std::ffi::{CStr, CString};
+use std::ffi::CStr;
 use std::os::raw::c_char;
-use std::process::exit;
 
 pub mod sys {
     include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
